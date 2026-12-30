@@ -19,3 +19,21 @@ button:disabled{background:#86efac;cursor:not-allowed}
 .classes span{background:#fff;border:1px solid #bbf7d0;padding:6px 12px;border-radius:999px;font-size:13px}
 .err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:14px;border-radius:12px;margin-top:16px}
 footer{text-align:center;color:#65a30d;margin-top:36px;font-size:14px}
+
+.drop.dragging{background:#bbf7d0;border-color:#16a34a}
+.mobile-only{display:none}
+.mobile-actions{display:none}
+.action-btn{flex:1;margin-top:0}
+.action-btn.secondary{background:#fff;color:#166534;border:2px solid #16a34a}
+@media (max-width:1024px),(pointer:coarse){
+  .desktop-only{display:none}
+  .mobile-only{display:block}
+  .mobile-actions{display:flex;gap:12px;margin-top:16px}
+  .hero h1{font-size:36px}
+  .card{padding:20px}
+  .bar-row span:first-child{width:130px}
+}
+@media (max-width:480px){
+  .mobile-actions{flex-direction:column}
+  .wrap{padding:20px 14px 48px}
+}

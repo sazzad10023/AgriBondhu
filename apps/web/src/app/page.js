@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 const CLASSES = ["Bacterial Leaf Blight","Blast","Brown spot","Healthy","Leaf smut","Rice Hispa","Rice Tungro","Sheath blight"];
@@ -20,12 +20,20 @@ export default function Home() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [dragging, setDragging] = useState(false);
+  const galleryRef = useRef(null);
+  const cameraRef = useRef(null);
 
-  function pick(e) {
-    const f = e.target.files[0];
+  function accept(f) {
     if (!f) return;
+    if (!f.type.startsWith("image/")) { setError("Please choose an image file."); return; }
     setFile(f); setResult(null); setError("");
     setPreview(URL.createObjectURL(f));
+  }
+  function pick(e) { accept(e.target.files[0]); e.target.value = ""; }
+  function onDrop(e) {
+    e.preventDefault(); setDragging(false);
+    accept(e.dataTransfer.files[0]);
   }
 
   async function predict() {
@@ -53,11 +61,29 @@ export default function Home() {
       </section>
 
       <section className="card">
-        <label className="drop">
-          <input type="file" accept="image/*" hidden onChange={pick} />
+        <div
+          className={`drop ${dragging ? "dragging" : ""}`}
+          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={onDrop}
+          onClick={() => galleryRef.current?.click()}
+          role="button"
+          aria-label="Upload rice leaf photo"
+        >
+          <input ref={galleryRef} type="file" accept="image/*" hidden onChange={pick} />
+          <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={pick} />
           {preview ? <img className="preview" src={preview} alt="Rice leaf preview" />
-                   : <div><div style={{fontSize:44}}>🍃</div><b>Click to upload rice leaf photo</b><div>JPG / PNG, max 10MB</div></div>}
-        </label>
+                   : <div><div style={{fontSize:44}}>🍃</div>
+                       <b className="desktop-only">Drag &amp; drop rice leaf photo here</b>
+                       <b className="mobile-only">Upload rice leaf photo</b>
+                       <div className="desktop-only">or click to browse · JPG / PNG, max 10MB</div>
+                       <div className="mobile-only">JPG / PNG, max 10MB</div>
+                     </div>}
+        </div>
+        <div className="mobile-actions">
+          <button type="button" className="action-btn" onClick={() => cameraRef.current?.click()}>📷 Take Photo</button>
+          <button type="button" className="action-btn secondary" onClick={() => galleryRef.current?.click()}>🖼️ Choose from Gallery</button>
+        </div>
         <button onClick={predict} disabled={!file || loading}>
           {loading ? "Analyzing leaf..." : "Detect Disease"}
         </button>
