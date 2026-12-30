@@ -1,0 +1,26 @@
+{
+  "best_model": "EfficientNetB3",
+  "input_size": 300,
+  "input_shape": [
+    1,
+    300,
+    300,
+    3
+  ],
+  "input_dtype": "float32",
+  "pixel_range": "RAW RGB values 0-255 (NO extra normalisation - it is inside the model)",
+  "resize": "bilinear",
+  "channel_order": "RGB",
+  "classes": [
+    "Bacterial Leaf Blight",
+    "Blast",
+    "Brown spot",
+    "Healthy",
+    "Leaf smut",
+    "Rice Hispa",
+    "Rice Tungro",
+    "Sheath blight"
+  ],
+  "test_accuracy": 0.9114754098360656,
+  "test_macro_f1": 0.9240605200942427
+}
