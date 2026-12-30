@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const API = process.env.NEXT_PUBLIC_API_URL || "https://agribondhu-api.onrender.com";
 const CLASSES = ["Bacterial Leaf Blight","Blast","Brown spot","Healthy","Leaf smut","Rice Hispa","Rice Tungro","Sheath blight"];
 const TIPS = {
   "Bacterial Leaf Blight": "Remove infected leaves, avoid excess nitrogen fertilizer, ensure proper drainage, and consider copper-based bactericide. Use resistant varieties next season.",
