@@ -9,7 +9,11 @@ from ai_edge_litert.interpreter import Interpreter
 BASE = Path(__file__).parent
 CLASSES = json.loads((BASE / "model" / "class_names.json").read_text())
 INFO = json.loads((BASE / "model" / "model_info.json").read_text())
-interp = Interpreter(model_path=str(BASE / "model" / "agribondhu_EfficientNetB3_fp16.tflite"))
+_model = BASE / "model" / "agribondhu_EfficientNetB3_fp16.tflite"
+if not _model.exists():  # reassemble split parts (GitHub connector file-size limit)
+    import base64 as _b64
+    _model.write_bytes(_b64.b64decode("".join(p.read_text() for p in sorted((BASE / "model").glob("modelpart-*.b64")))))
+interp = Interpreter(model_path=str(_model))
 interp.allocate_tensors()
 IN = interp.get_input_details()[0]["index"]
 OUT = interp.get_output_details()[0]["index"]
