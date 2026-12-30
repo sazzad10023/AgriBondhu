@@ -57,6 +57,7 @@ export default function Home() {
         <span className="badge">🌾 EfficientNetB3 · 91.1% test accuracy</span>
         <h1>AgriBondhu</h1>
         <p>Upload a rice leaf photo — AI will detect the disease and suggest what to do.</p>
+        <p className="warn">⚠️ Please upload only a clear rice leaf photo. Other images will give wrong results.</p>
         <div className="classes">{CLASSES.map(c => <span key={c}>{c}</span>)}</div>
       </section>
 
@@ -104,6 +105,9 @@ export default function Home() {
               </div>
             ))}
           </div>
+          {result.prediction.confidence < 60 && (
+            <div className="err">⚠️ Low confidence — the model is not fully sure. Please upload a clearer, close-up rice leaf photo in daylight.</div>
+          )}
           <div className="tip"><b>💡 Recommendation:</b> {TIPS[result.prediction.label]}</div>
         </section>
       )}

@@ -37,3 +37,5 @@ footer{text-align:center;color:#65a30d;margin-top:36px;font-size:14px}
   .mobile-actions{flex-direction:column}
   .wrap{padding:20px 14px 48px}
 }
+
+.warn{color:#b45309;font-weight:600}
